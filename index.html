@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#cfd9d3" />
+    <title>Payout split</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&family=Caveat:wght@500;600&family=Sora:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="sheet">
+      <header class="mast">
+        <p class="kicker">Payday cascade</p>
+        <h1>Payout split</h1>
+        <p class="lede">
+          Type what you were paid. Each remainder is cut in half: investments, business,
+          savings, then fun.
+        </p>
+      </header>
+
+      <label class="pay-field">
+        <span class="pay-label">Payout</span>
+        <span class="pay-input-wrap">
+          <span class="pay-prefix" aria-hidden="true">$</span>
+          <input
+            id="amount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            enterkeyhint="done"
+            placeholder="0.00"
+            aria-describedby="amount-hint"
+          />
+        </span>
+      </label>
+      <p id="amount-hint" class="hint">Dollars and cents. The tree updates as you type.</p>
+
+      <section class="board" aria-label="Split tree">
+        <div class="tree" data-empty="true">
+          <svg class="wires" aria-hidden="true"></svg>
+
+          <div class="cell root">
+            <div class="node" data-slot="total" data-id="total">—</div>
+          </div>
+
+          <div class="cell leaf c1">
+            <div class="node leaf gold" data-slot="investments" data-id="investments">—</div>
+            <p class="caption">Investments + Tax</p>
+          </div>
+          <div class="cell c2">
+            <div class="node" data-slot="remainder1" data-id="remainder1">—</div>
+          </div>
+
+          <div class="cell leaf c2 r3">
+            <div class="node leaf teal" data-slot="business" data-id="business">—</div>
+            <p class="caption">Business reinvest</p>
+          </div>
+          <div class="cell c3 r3">
+            <div class="node" data-slot="remainder2" data-id="remainder2">—</div>
+          </div>
+
+          <div class="cell leaf c3 r4">
+            <div class="node leaf slate" data-slot="savings" data-id="savings">—</div>
+            <p class="caption">Savings + Emergency</p>
+          </div>
+          <div class="cell leaf c4 r4">
+            <div class="node leaf peri" data-slot="fun" data-id="fun">—</div>
+            <p class="caption">Fun money</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slip" aria-label="Four buckets">
+        <h2>Envelopes</h2>
+        <ul>
+          <li>
+            <span>Investments + Tax</span>
+            <strong data-slot="investments">—</strong>
+          </li>
+          <li>
+            <span>Business reinvest</span>
+            <strong data-slot="business">—</strong>
+          </li>
+          <li>
+            <span>Savings + Emergency</span>
+            <strong data-slot="savings">—</strong>
+          </li>
+          <li>
+            <span>Fun money</span>
+            <strong data-slot="fun">—</strong>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
